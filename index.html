@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081519"><link rel="icon" href="data:,"><title data-label="">星夜圣诞树 · Merry Christmas</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./card-font.css"></head><body data-demo-only data-restricted>
+<header><div class="top-left"><a hidden id="home" href="./" data-label="">← 返回</a><button type="button" class="language">EN</button><button id="help" hidden type="button" aria-haspopup="dialog" aria-controls="howto" data-label="">玩法指南</button><span id="tracking" hidden role="status">手控已关闭</span></div><a class="make" hidden href="./create/" data-label="">制作我的圣诞树</a></header>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <linearGradient id="pinePaper" x2=".35" y2="1">
+    <stop stop-color="#31705a"/><stop offset=".58" stop-color="#104438"/><stop offset="1" stop-color="#082b26"/>
+  </linearGradient>
+  <radialGradient id="wax" cx=".35" cy=".25" r=".78">
+    <stop stop-color="#dc6049"/><stop offset=".6" stop-color="#a22332"/><stop offset="1" stop-color="#560e21"/>
+  </radialGradient>
+  <pattern id="grain" width="7" height="5" patternUnits="userSpaceOnUse">
+    <path stroke="#efdca5" opacity=".09" stroke-width=".6" d="M0 1h3m1 2h2M2 4h1"/>
+  </pattern>
+  <path id="ice" d="M0 0V-36M-11 -25L0 -15L11 -25M-6 -32L0 -26L6 -32"/>
+  <g id="mailBody">
+    <rect width="420" height="300" fill="#082f29"/>
+    <path d="M0 0L210 184L420 0V300H0Z" fill="url(#pinePaper)"/>
+    <path d="M0 300L210 121L420 300Z" fill="url(#pinePaper)" stroke="#c5a96d" stroke-width="2"/>
+    <rect width="420" height="300" fill="url(#grain)"/>
+    <rect x="8" y="8" width="404" height="284" fill="none" stroke="#dbbd7c"/>
+    <path fill="#f7d791" d="M210 240l3 11 9 3-9 3-3 11-3-11-9-3 9-3zm-28 12h6v4h-6zm50 0h6v4h-6z"/>
+  </g>
+  <g id="mailLid">
+    <path d="M0 0H420L222 174Q210 184 198 174Z" fill="url(#pinePaper)" stroke="#ebcb84" stroke-width="3"/>
+    <path d="M12 2L210 166L408 2" fill="url(#grain)" stroke="#d9bc7c"/>
+    <g transform="translate(210 158)">
+      <circle cy="6" r="54" fill="#031915" opacity=".65"/>
+      <path fill="url(#wax)" stroke="#701624" stroke-width="3" d="M-53 0Q-59 -28 -34 -42Q-12 -61 12 -53Q41 -51 50 -24Q63 4 48 23Q41 49 14 52Q-13 62 -33 44Q-59 30 -53 0Z"/>
+      <circle r="43" stroke="#f49369" stroke-width="2" fill="url(#wax)"/>
+      <g stroke="#ffdc94" stroke-width="4" fill="none" stroke-linecap="round">
+        <use href="#ice"/><use href="#ice" transform="rotate(60)"/><use href="#ice" transform="rotate(120)"/>
+        <use href="#ice" transform="rotate(180)"/><use href="#ice" transform="rotate(240)"/><use href="#ice" transform="rotate(300)"/>
+      </g>
+    </g>
+  </g>
+</defs></svg>
+<template id="envelope"><svg aria-hidden="true" viewBox="0 0 420 300" class="letter">
+  <use href="#mailBody"/><use class="lid" href="#mailLid"/>
+</svg></template>
+<main id="stage"><canvas id="sky" aria-hidden="true"></canvas><div id="floaters"></div>
+<section class="greeting"><h1 lang="en">Merry Christmas</h1></section>
+<section class="panel"><div class="buttons"><button id="camera" aria-pressed="false" class="primary" data-label="">开启手控</button><button id="shape" data-label="">散开粒子</button><button disabled id="open" data-label="">查看礼物</button></div><p aria-live="polite" id="status">正在加载圣诞树…</p><button id="reload" type="button" data-label="" hidden>重新加载</button></section>
+<dialog id="viewer"><div class="giftframe"><img id="photo" alt="礼物照片"><div id="card" hidden><span>✧</span><small>Merry Christmas</small><p id="wish"></p></div></div><div class="navigation"><button id="prev" data-label="">上一张</button><output aria-live="polite" id="counter"></output><button id="next" data-label="">下一张</button><button id="close" data-label="">收起</button></div></dialog></main>
+<dialog id="howto" aria-labelledby="guideTitle">
+  <div class="guide-heading"><h2 id="guideTitle" data-label="">玩法指南</h2>
+    <button type="button" id="dismissGuide" autofocus>×</button>
+  </div>
+  <div class="guide-body" tabindex="0">
+    <h3 data-label="">触屏与鼠标</h3>
+    <p data-label="">轻点圣诞树看礼物，左右拖动旋转。</p><p data-label="">点照片或信封打开礼物，点球体的其他位置聚回树形。</p>
+    <p class="keyboard-tip" data-label="">按左右方向键翻页，按 Esc 收起。</p>
+    <h3 data-label="">单手操作</h3>
+    <p data-label="">点击「开启手控」并允许使用摄像头。只需一只手，画面在本机处理。</p>
+    <dl><dt data-label="">张掌 / 握拳</dt><dd data-label="">张开手掌展开礼物，握拳聚回圣诞树。</dd>
+<dt data-label="">左右移动</dt><dd data-label="">移动手掌旋转，靠边停留可连续旋转，回到中间停止。</dd>
+<dt data-label="">捏合 / 松开</dt><dd data-label="">拇指和食指捏合，其他手指伸展。捏住查看，松开收起，再捏看下一份。</dd></dl>
+    <details><summary data-label="">探索彩蛋</summary>
+    <dl><dt data-label="">食指向上</dt><dd data-label="">只伸食指约 0.7 秒，再移动指尖引导光带。</dd>
+<dt data-label="">连续开合</dt><dd data-label="">4 秒内张掌再握拳，重复 3 次，让星光炸开。</dd>
+<dt data-label="">靠边旋转</dt><dd data-label="">张掌或握拳，在画面边缘保持约 5 秒。</dd>
+<dt data-label="">剪刀手</dt><dd data-label="">伸出食指和中指，给树戴上墨镜。</dd>
+<dt data-label="">点赞 / 倒赞</dt><dd data-label="">点赞让树跳起来，倒赞后再点赞可以安慰它。</dd>
+<dt data-label="">打电话</dt><dd data-label="">伸出拇指和小指，保持约 0.7 秒。握拳接听，张掌挂断。</dd>
+<dt data-label="">偷偷跳舞</dt><dd data-label="">聚回树形，让手离开镜头，静候 12 秒。</dd></dl></details>
+    <p class="guide-note" data-label="">首次开启手控需下载约 11 MB。按钮淡出后，轻点屏幕即可唤回。</p>
+  </div>
+</dialog>
+<main id="creator" hidden><section><h1 data-label="">制作圣诞树</h1><p data-label="">已为你准备好祝福和两张照片。可以直接预览，也可以单独修改。</p>
+<form id="form">
+<label for="message" data-label="">写下祝福</label>
+<textarea id="message" rows="6" maxlength="500"></textarea>
+<div id="thumbs">
+<div><img alt=""><label for="first"><svg class="upload" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-label="">替换照片 1</span></label><input id="first" type="file" accept="image/*"><button hidden type="button" data-label="">恢复默认</button></div>
+<div><img alt=""><label for="second"><svg class="upload" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-label="">替换照片 2</span></label><input id="second" type="file" accept="image/*"><button hidden type="button" data-label="">恢复默认</button></div>
+</div>
+<p id="privacy" data-label="">生成链接后，任何拿到链接的人都能查看祝福和照片，包括收到转发的人。请勿分享私密内容。链接 7 天有效，可在制作时使用的浏览器提前撤回。</p><div class="buttons"><button type="button" id="preview" data-label="">预览礼物</button><button class="primary" id="publish" aria-describedby="privacy" data-label="">生成分享链接</button></div></form><p id="feedback" role="status"></p><div id="result" hidden><label for="url" data-label="">礼物链接</label><input readonly id="url"><div class="buttons"><button id="copy" data-label="">复制链接</button><a id="visit" target="_blank" rel="noopener noreferrer" data-label="">打开礼物</a></div></div><section id="manage" hidden><h3 data-label="">本浏览器制作的礼物</h3><div id="sent"></div></section></section></main><button id="back" hidden data-label="">返回编辑</button>
+<script type="module">
+const retry=document.getElementById('reload');
+retry.onclick=()=>location.reload();
+function failed(){
+  document.getElementById('status').textContent='加载未完成，请检查网络后重试。 / Unable to load. Please retry.';
+  retry.hidden=false;
+}
+const timer=setTimeout(failed,20000);
+import('./app.js').then(()=>{clearTimeout(timer);},()=>{clearTimeout(timer);failed();});
+</script></body></html>
